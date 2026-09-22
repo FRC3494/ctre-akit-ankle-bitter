@@ -469,4 +469,17 @@ public class Drive extends SubsystemBase {
       module.setPIDF(p, i, d, s, v);
     }
   }
+
+  public Command resetGyro() {
+    return runOnce(
+            () -> {
+              Alliance alliance = DriverStation.getAlliance().orElse(Alliance.Blue);
+              if (alliance == Alliance.Blue) {
+                setPose(new Pose2d(getPose().getTranslation(), Rotation2d.kZero));
+              } else {
+                setPose(new Pose2d(getPose().getTranslation(), Rotation2d.k180deg));
+              }
+            })
+        .ignoringDisable(true);
+  }
 }
