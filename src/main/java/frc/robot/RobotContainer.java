@@ -199,7 +199,7 @@ public class RobotContainer {
 
     controller.back().onTrue(drive.resetGyro());
 
-    SmartDashboard.putData("reset gyro", drive.resetGyro());
+    SmartDashboard.putData("ResetGyro", drive.resetGyro());
   }
 
   /**
@@ -208,7 +208,7 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public AutoRoutine driveInTriangle() {
-    AutoRoutine routine = autoFactory.newRoutine("triangle");
+    AutoRoutine routine = autoFactory.newRoutine("Triangle");
 
     // Load the routine's trajectories
     AutoTrajectory TrianglePath = routine.trajectory("TrianglePath");

@@ -92,14 +92,14 @@
         ],
         "containers": [
           {
-            "title": "reset gyro",
-            "x": 820.0,
-            "y": 20.0,
+            "title": "ResetGyro",
+            "x": 1080.0,
+            "y": 0.0,
             "width": 280.0,
             "height": 140.0,
             "type": "Command",
             "properties": {
-              "topic": "/SmartDashboard/reset gyro",
+              "topic": "/SmartDashboard/ResetGyro",
               "period": 0.06,
               "show_type": true,
               "maximize_button_space": false
