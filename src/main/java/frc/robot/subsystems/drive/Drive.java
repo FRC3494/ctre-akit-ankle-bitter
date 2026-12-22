@@ -63,37 +63,73 @@ public class Drive extends SubsystemBase {
   private static double driveKs = TunerConstants.FrontLeft.DriveMotorGains.kS;
   private static double driveKv = TunerConstants.FrontLeft.DriveMotorGains.kV;
 
+  private static double turnKp = TunerConstants.FrontLeft.SteerMotorGains.kP;
+  private static double turnKi = TunerConstants.FrontLeft.SteerMotorGains.kI;
+  private static double turnKd = TunerConstants.FrontLeft.SteerMotorGains.kD;
+  private static double turnKs = TunerConstants.FrontLeft.SteerMotorGains.kS;
+  private static double turnKv = TunerConstants.FrontLeft.SteerMotorGains.kV;
+
   public void initSendable(SendableBuilder builder) {
-    builder.setSmartDashboardType("Drive");
     builder.addDoubleProperty(
-        "DriveKp",
-        this::getP,
+        "Drive/Kp",
+        this::getDriveP,
         (double p) -> {
-          setPIDF(p, driveKi, driveKd, driveKs, driveKv);
+          setDrivePIDF(p, driveKi, driveKd, driveKs, driveKv);
         });
     builder.addDoubleProperty(
-        "DriveKi",
-        this::getI,
+        "Drive/Ki",
+        this::getDriveI,
         (double i) -> {
-          setPIDF(driveKp, i, driveKd, driveKs, driveKv);
+          setDrivePIDF(driveKp, i, driveKd, driveKs, driveKv);
         });
     builder.addDoubleProperty(
-        "DriveKd",
-        this::getD,
+        "Drive/Kd",
+        this::getDriveD,
         (double d) -> {
-          setPIDF(driveKp, driveKi, d, driveKs, driveKv);
+          setDrivePIDF(driveKp, driveKi, d, driveKs, driveKv);
         });
     builder.addDoubleProperty(
-        "DriveKs",
-        this::getS,
+        "Drive/Ks",
+        this::getDriveS,
         (double s) -> {
-          setPIDF(driveKp, driveKi, driveKd, s, driveKv);
+          setDrivePIDF(driveKp, driveKi, driveKd, s, driveKv);
         });
     builder.addDoubleProperty(
-        "DriveKv",
-        this::getV,
+        "Drive/Kv",
+        this::getDriveV,
         (double v) -> {
-          setPIDF(driveKp, driveKi, driveKd, driveKs, v);
+          setDrivePIDF(driveKp, driveKi, driveKd, driveKs, v);
+        });
+
+    builder.addDoubleProperty(
+        "Turn/Kp",
+        this::getTurnP,
+        (double p) -> {
+          setTurnPIDF(p, turnKi, turnKd, turnKs, turnKv);
+        });
+    builder.addDoubleProperty(
+        "Turn/Ki",
+        this::getTurnI,
+        (double i) -> {
+          setTurnPIDF(turnKp, i, turnKd, turnKs, turnKv);
+        });
+    builder.addDoubleProperty(
+        "Turn/Kd",
+        this::getTurnD,
+        (double d) -> {
+          setTurnPIDF(turnKp, turnKi, d, turnKs, turnKv);
+        });
+    builder.addDoubleProperty(
+        "Turn/Ks",
+        this::getTurnS,
+        (double s) -> {
+          setTurnPIDF(turnKp, turnKi, turnKd, s, turnKv);
+        });
+    builder.addDoubleProperty(
+        "Turn/Kv",
+        this::getTurnV,
+        (double v) -> {
+          setTurnPIDF(turnKp, turnKi, turnKd, turnKs, v);
         });
   }
 
@@ -185,7 +221,7 @@ public class Drive extends SubsystemBase {
           Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
         });
 
-    SmartDashboard.putData("DrivePID", this);
+    SmartDashboard.putData("Drive", this);
 
     // Configure SysId
     sysId =
@@ -438,27 +474,27 @@ public class Drive extends SubsystemBase {
   }
 
   // set PID values
-  public double getP() {
+  public double getDriveP() {
     return driveKp;
   }
 
-  public double getI() {
+  public double getDriveI() {
     return driveKi;
   }
 
-  public double getD() {
+  public double getDriveD() {
     return driveKd;
   }
 
-  public double getS() {
+  public double getDriveS() {
     return driveKs;
   }
 
-  public double getV() {
+  public double getDriveV() {
     return driveKv;
   }
 
-  public void setPIDF(double p, double i, double d, double s, double v) {
+  public void setDrivePIDF(double p, double i, double d, double s, double v) {
     driveKd = d;
     driveKi = i;
     driveKp = p;
@@ -466,7 +502,39 @@ public class Drive extends SubsystemBase {
     driveKv = v;
 
     for (var module : modules) {
-      module.setPIDF(p, i, d, s, v);
+      module.setDrivePIDF(p, i, d, s, v);
+    }
+  }
+
+  public double getTurnP() {
+    return turnKp;
+  }
+
+  public double getTurnI() {
+    return turnKi;
+  }
+
+  public double getTurnD() {
+    return turnKd;
+  }
+
+  public double getTurnS() {
+    return turnKs;
+  }
+
+  public double getTurnV() {
+    return turnKv;
+  }
+
+  public void setTurnPIDF(double p, double i, double d, double s, double v) {
+    turnKd = d;
+    turnKi = i;
+    turnKp = p;
+    turnKs = s;
+    turnKv = v;
+
+    for (var module : modules) {
+      module.setTurnPIDF(p, i, d, s, v);
     }
   }
 

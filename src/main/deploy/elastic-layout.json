@@ -7,81 +7,164 @@
       "grid_layout": {
         "layouts": [
           {
-            "title": "DrivePID",
-            "x": 500.0,
-            "y": 20.0,
-            "width": 300.0,
-            "height": 360.0,
+            "title": "Drive",
+            "x": 580.0,
+            "y": 0.0,
+            "width": 240.0,
+            "height": 380.0,
             "type": "List Layout",
             "properties": {
               "label_position": "TOP"
             },
             "children": [
               {
-                "title": "DriveKd",
+                "title": "Kd",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 140.0,
                 "height": 140.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/SmartDashboard/DrivePID/DriveKd",
+                  "topic": "/SmartDashboard/Drive/Drive/Kd",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
                 }
               },
               {
-                "title": "DriveKi",
+                "title": "Ki",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 140.0,
                 "height": 140.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/SmartDashboard/DrivePID/DriveKi",
+                  "topic": "/SmartDashboard/Drive/Drive/Ki",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
                 }
               },
               {
-                "title": "DriveKp",
+                "title": "Kp",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 140.0,
                 "height": 140.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/SmartDashboard/DrivePID/DriveKp",
+                  "topic": "/SmartDashboard/Drive/Drive/Kp",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
                 }
               },
               {
-                "title": "DriveKs",
+                "title": "Ks",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 140.0,
                 "height": 140.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/SmartDashboard/DrivePID/DriveKs",
+                  "topic": "/SmartDashboard/Drive/Drive/Ks",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
                 }
               },
               {
-                "title": "DriveKv",
+                "title": "Kv",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 140.0,
                 "height": 140.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/SmartDashboard/DrivePID/DriveKv",
+                  "topic": "/SmartDashboard/Drive/Drive/Kv",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              }
+            ]
+          },
+          {
+            "title": "Turn",
+            "x": 820.0,
+            "y": 0.0,
+            "width": 240.0,
+            "height": 380.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "TOP"
+            },
+            "children": [
+              {
+                "title": "Kd",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 140.0,
+                "height": 140.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/SmartDashboard/Drive/Turn/Kd",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "Ki",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 140.0,
+                "height": 140.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/SmartDashboard/Drive/Turn/Ki",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "Kp",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 140.0,
+                "height": 140.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/SmartDashboard/Drive/Turn/Kp",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "Ks",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 140.0,
+                "height": 140.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/SmartDashboard/Drive/Turn/Ks",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "Kv",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 140.0,
+                "height": 140.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/SmartDashboard/Drive/Turn/Kv",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true

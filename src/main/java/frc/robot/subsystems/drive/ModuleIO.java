@@ -49,4 +49,6 @@ public interface ModuleIO {
 
   // set PID values
   public default void setDrivePIDF(double p, double i, double d, double s, double v) {}
+
+  public default void setTurnPIDF(double p, double i, double d, double s, double v) {}
 }

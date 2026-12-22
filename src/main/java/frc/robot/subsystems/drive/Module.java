@@ -140,7 +140,11 @@ public class Module {
   }
 
   // feed PID values to io
-  public void setPIDF(double p, double i, double d, double s, double v) {
+  public void setDrivePIDF(double p, double i, double d, double s, double v) {
     io.setDrivePIDF(p, i, d, s, v);
+  }
+
+  public void setTurnPIDF(double p, double i, double d, double s, double v) {
+    io.setTurnPIDF(p, i, d, s, v);
   }
 }
