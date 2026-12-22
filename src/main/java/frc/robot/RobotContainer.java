@@ -20,6 +20,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.VisionTestAuto;
 import frc.robot.generated.TunerConstants;
@@ -159,6 +160,24 @@ public class RobotContainer {
     // Add options to the chooser
     autoChooser.addRoutine("Drive In Triangle", this::driveInTriangle);
     autoChooser.addRoutine(VisionTestAuto.name, () -> VisionTestAuto.getRoutine(autoFactory));
+
+    autoChooser.addCmd(
+        "Drive SysId Quasistatic Forward", () -> drive.driveSysIdQuasistatic(Direction.kForward));
+    autoChooser.addCmd(
+        "Drive SysId Quasistatic Reverse", () -> drive.driveSysIdQuasistatic(Direction.kReverse));
+    autoChooser.addCmd(
+        "Drive SysId Dynamic Forward", () -> drive.driveSysIdDynamic(Direction.kForward));
+    autoChooser.addCmd(
+        "Drive SysId Dynamic Reverse", () -> drive.driveSysIdDynamic(Direction.kReverse));
+
+    autoChooser.addCmd(
+        "Turn SysId Quasistatic Forward", () -> drive.turnSysIdQuasistatic(Direction.kForward));
+    autoChooser.addCmd(
+        "Turn SysId Quasistatic Reverse", () -> drive.turnSysIdQuasistatic(Direction.kReverse));
+    autoChooser.addCmd(
+        "Turn SysId Dynamic Forward", () -> drive.turnSysIdDynamic(Direction.kForward));
+    autoChooser.addCmd(
+        "Turn SysId Dynamic Reverse", () -> drive.turnSysIdDynamic(Direction.kReverse));
 
     // Put the auto chooser on the dashboard
     SmartDashboard.putData("Auto Chooser", autoChooser);
